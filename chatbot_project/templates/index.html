@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Chatbot | K-Hub Task</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar: conversation history -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>💬 AI Chat</h1>
+        <button id="newChatBtn" class="new-chat-btn">+ New Chat</button>
+      </div>
+      <div id="conversationList" class="conversation-list">
+        <!-- Populated by script.js -->
+      </div>
+    </aside>
+
+    <!-- Main chat area -->
+    <main class="chat-area">
+      <header class="chat-header">
+        <span id="currentTitle">New Conversation</span>
+      </header>
+
+      <div id="chatWindow" class="chat-window">
+        <div class="empty-state" id="emptyState">
+          <p>👋 Say hello to start a conversation.</p>
+        </div>
+      </div>
+
+      <div id="errorBanner" class="error-banner hidden"></div>
+
+      <form id="chatForm" class="chat-input-form">
+        <textarea
+          id="messageInput"
+          placeholder="Type your message..."
+          rows="1"
+          autocomplete="off"
+        ></textarea>
+        <button type="submit" id="sendBtn">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
